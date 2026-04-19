@@ -1,0 +1,791 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Arena</title>
+    <style>
+:root {
+  --bg-primary: #09111f;
+  --bg-secondary: #13233f;
+  --bg-tertiary: #1b3b68;
+  --panel: rgba(10, 18, 33, 0.74);
+  --panel-strong: rgba(10, 18, 33, 0.88);
+  --panel-soft: rgba(255, 255, 255, 0.07);
+  --text: #f8fafc;
+  --muted: #c2d6f3;
+  --accent: #ffb703;
+  --accent-strong: #fb8500;
+  --teal: #7ce0d4;
+  --success: #22c55e;
+  --danger: #f87171;
+  --line: rgba(255, 255, 255, 0.12);
+  --shadow: 0 30px 60px rgba(2, 8, 20, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(124, 224, 212, 0.16), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(251, 133, 0, 0.18), transparent 20%),
+    linear-gradient(140deg, var(--bg-primary), var(--bg-secondary) 52%, var(--bg-tertiary));
+}
+
+body.centered-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+body.landing-page {
+  overflow: hidden;
+}
+
+.shell {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.landing-shell {
+  position: relative;
+  z-index: 2;
+  padding: 42px 24px 52px;
+}
+
+.background-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.orb-one {
+  top: -100px;
+  left: -80px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(255, 183, 3, 0.35), transparent 70%);
+}
+
+.orb-two {
+  right: -60px;
+  bottom: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(124, 224, 212, 0.24), transparent 68%);
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 90%);
+  pointer-events: none;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 34px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 54px;
+  text-align: left;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 38%),
+    linear-gradient(160deg, rgba(255, 183, 3, 0.12), rgba(10, 18, 33, 0.18));
+}
+
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: 24px;
+  width: 220px;
+  height: 220px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(135deg, rgba(255, 183, 3, 0.18), rgba(124, 224, 212, 0.06)),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  transform: rotate(16deg);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fff3c2;
+  background: rgba(255, 183, 3, 0.14);
+  border: 1px solid rgba(255, 183, 3, 0.2);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+}
+
+.landing-hero h1,
+.section-title {
+  margin: 0 0 14px;
+  font-size: clamp(2.3rem, 5vw, 4.8rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.landing-hero p,
+.subtitle,
+.helper-text {
+  max-width: 720px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.03rem;
+}
+
+.actions,
+.inline-actions,
+.choice-grid,
+.auth-layout {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.actions,
+.inline-actions {
+  justify-content: flex-start;
+  margin-top: 28px;
+}
+
+.landing-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.feature-card,
+.auth-box,
+.player-card,
+.game-panel {
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.feature-card h2,
+.auth-box h2,
+.player-card h2 {
+  margin: 10px 0 8px;
+  font-size: 1.5rem;
+}
+
+.feature-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.feature-number {
+  display: inline-flex;
+  min-width: 54px;
+  padding: 8px 12px;
+  justify-content: center;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, var(--accent), #ffd166);
+  font-weight: 800;
+}
+
+.page-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.home-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.home-link:hover {
+  color: var(--text);
+}
+
+.button,
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--accent), #ffd166);
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 16px 30px rgba(255, 183, 3, 0.24);
+}
+
+.button:hover,
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.button.secondary,
+button.secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.button.secondary:hover,
+button.secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.auth-layout {
+  justify-content: center;
+  align-items: stretch;
+}
+
+.auth-box,
+.player-card,
+.game-panel {
+  flex: 1 1 300px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #f9fbff;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+input::placeholder {
+  color: rgba(248, 250, 252, 0.64);
+}
+
+input:focus {
+  outline: 2px solid rgba(124, 224, 212, 0.45);
+  border-color: transparent;
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.message.success {
+  color: var(--success);
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+.choice-grid {
+  justify-content: center;
+}
+
+.player-card {
+  min-width: 260px;
+  text-align: center;
+}
+
+.player-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 183, 3, 0.2), rgba(124, 224, 212, 0.14));
+  color: #fff3c2;
+  font-size: 1.7rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.status-box {
+  font-size: 1.08rem;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.grid-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(84px, 110px));
+  gap: 12px;
+  justify-content: center;
+}
+
+.played {
+  aspect-ratio: 1;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.played:hover {
+  transform: translateY(-1px);
+  background:
+    linear-gradient(180deg, rgba(255, 183, 3, 0.16), rgba(255, 255, 255, 0.08));
+}
+
+.winner {
+  min-height: 32px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-top: 20px;
+  color: #fff3c2;
+}
+
+@media (max-width: 900px) {
+  .landing-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-hero {
+    padding: 42px 28px;
+  }
+
+  .landing-hero::after {
+    width: 160px;
+    height: 160px;
+    right: -28px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.centered-page,
+  .landing-shell {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .landing-hero {
+    text-align: left;
+    padding: 28px 22px 34px;
+  }
+
+  .landing-hero h1,
+  .section-title {
+    font-size: clamp(2rem, 12vw, 3.2rem);
+  }
+
+  .actions,
+  .inline-actions {
+    justify-content: stretch;
+  }
+
+  .button,
+  button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .grid-board {
+    grid-template-columns: repeat(3, minmax(72px, 1fr));
+  }
+}
+
+</style>
+</head>
+<body class="centered-page">
+    <main class="shell page-stack">
+        <div class="topbar">
+            <a class="home-link" href="index.html">Back to Home</a>
+            <button id="logoutButton" class="secondary" type="button">Logout</button>
+        </div>
+
+        <section class="card">
+            <div class="game-layout">
+                <div class="game-panel">
+                    <h1 class="section-title">Match Arena</h1>
+                    <p class="subtitle">Player Profile: <strong id="playerName"></strong></p>
+                    <p class="subtitle">Active Marker: <strong id="playerMarker"></strong></p>
+                    <div id="turnStatus" class="status-box"></div>
+                    <div class="inline-actions">
+                        <button id="resetGame" type="button">Restart Match</button>
+                    </div>
+                </div>
+
+                <div class="game-panel">
+                    <div class="grid-board">
+                        <div class="played"></div>
+                        <div class="played"></div>
+                        <div class="played"></div>
+                        <div class="played"></div>
+                        <div class="played"></div>
+                        <div class="played"></div>
+                        <div class="played"></div>
+                        <div class="played"></div>
+                        <div class="played"></div>
+                    </div>
+                    <div class="winner"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+(function () {
+  const storageKeys = {
+    users: 'ticTacToeUsers',
+    currentUser: 'ticTacToeCurrentUser',
+    selectedMarker: 'ticTacToeSelectedMarker',
+    winnerName: 'ticTacToeWinnerName'
+  };
+
+  function getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(storageKeys.users)) || [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function setUsers(users) {
+    localStorage.setItem(storageKeys.users, JSON.stringify(users));
+  }
+
+  function setMessage(element, text, type) {
+    if (!element) {
+      return;
+    }
+
+    element.textContent = text;
+    element.className = 'message' + (type ? ' ' + type : '');
+  }
+
+  function getCurrentUser() {
+    return localStorage.getItem(storageKeys.currentUser);
+  }
+
+  function requireLogin() {
+    if (!getCurrentUser()) {
+      window.location.href = 'game.html';
+      return false;
+    }
+
+    return true;
+  }
+
+  const registerForm = document.querySelector('#registerForm');
+  const loginForm = document.querySelector('#loginForm');
+
+  if (registerForm) {
+    registerForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.querySelector('#registerName').value.trim();
+      const password = document.querySelector('#registerPassword').value.trim();
+      const message = document.querySelector('#registerMessage');
+
+      if (!name || !password) {
+        setMessage(message, 'Please enter both your player name and password to continue.', 'error');
+        return;
+      }
+
+      const users = getUsers();
+      const existingUser = users.find(function (user) {
+        return user.name.toLowerCase() === name.toLowerCase();
+      });
+
+      if (existingUser) {
+        setMessage(message, 'This player name is already registered. Please choose a different one.', 'error');
+        return;
+      }
+
+      users.push({ name: name, password: password });
+      setUsers(users);
+      setMessage(message, 'Registration complete. Sign in with the same credentials to enter the arena.', 'success');
+      registerForm.reset();
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.querySelector('#loginName').value.trim();
+      const password = document.querySelector('#loginPassword').value.trim();
+      const message = document.querySelector('#loginMessage');
+      const users = getUsers();
+
+      const validUser = users.find(function (user) {
+        return user.name === name && user.password === password;
+      });
+
+      if (!validUser) {
+        setMessage(message, 'Invalid login details. Please check your credentials and try again.', 'error');
+        return;
+      }
+
+      localStorage.setItem(storageKeys.currentUser, validUser.name);
+      setMessage(message, 'Login successful. Loading the player selection lobby...', 'success');
+      window.setTimeout(function () {
+        window.location.href = 'tic.html';
+      }, 700);
+    });
+  }
+
+  const currentUserName = document.querySelector('#currentUserName');
+  if (currentUserName) {
+    if (!requireLogin()) {
+      return;
+    }
+
+    currentUserName.textContent = getCurrentUser();
+  }
+
+  const playerButtons = document.querySelectorAll('[data-marker]');
+  if (playerButtons.length > 0) {
+    if (!requireLogin()) {
+      return;
+    }
+
+    playerButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        localStorage.setItem(storageKeys.selectedMarker, button.dataset.marker);
+        window.location.href = 'play.html';
+      });
+    });
+  }
+
+  const playerNameDisplay = document.querySelector('#playerName');
+  const playerMarkerDisplay = document.querySelector('#playerMarker');
+  const board = document.querySelectorAll('.played');
+  const winnerDisplay = document.querySelector('.winner');
+  const turnDisplay = document.querySelector('#turnStatus');
+  const resetButton = document.querySelector('#resetGame');
+
+  if (board.length > 0) {
+    if (!requireLogin()) {
+      return;
+    }
+
+    const playerName = getCurrentUser();
+    const selectedMarker = localStorage.getItem(storageKeys.selectedMarker) || 'X';
+    const computerMarker = selectedMarker === 'X' ? 'O' : 'X';
+    let currentPlayer = 'X';
+    let cells = Array(9).fill('');
+    let gameOver = false;
+
+    if (playerNameDisplay) {
+      playerNameDisplay.textContent = playerName;
+    }
+
+    if (playerMarkerDisplay) {
+      playerMarkerDisplay.textContent = selectedMarker;
+    }
+
+    function renderTurn() {
+      if (!turnDisplay) {
+        return;
+      }
+
+      const turnOwner = currentPlayer === selectedMarker ? playerName : 'Computer';
+      turnDisplay.textContent = turnOwner + ' turn is live (' + currentPlayer + ')';
+    }
+
+    function checkWinner() {
+      const winningCombinations = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+
+      return winningCombinations.some(function (combination) {
+        return combination.every(function (index) {
+          return cells[index] === currentPlayer;
+        });
+      });
+    }
+
+    function finishTurn() {
+      if (checkWinner()) {
+        gameOver = true;
+        if (winnerDisplay) {
+          const winnerName = currentPlayer === selectedMarker ? playerName : 'Computer';
+          winnerDisplay.textContent = 'Congratulations ' + winnerName + '! 🎉🏆 You win the match!';
+          localStorage.setItem(storageKeys.winnerName, winnerName);
+          window.setTimeout(function () {
+            window.location.href = 'result.html';
+          }, 900);
+        }
+        return true;
+      }
+
+      if (cells.every(function (value) { return value; })) {
+        gameOver = true;
+        if (winnerDisplay) {
+          winnerDisplay.textContent = 'It\'s a draw! 🤝 Great battle, try one more round.';
+        }
+        return true;
+      }
+
+      currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+      renderTurn();
+      return false;
+    }
+
+    function getAvailableMoves() {
+      return cells
+        .map(function (value, index) {
+          return value ? null : index;
+        })
+        .filter(function (value) {
+          return value !== null;
+        });
+    }
+
+    function playComputerTurn() {
+      if (gameOver || currentPlayer !== computerMarker) {
+        return;
+      }
+
+      const availableMoves = getAvailableMoves();
+      if (availableMoves.length === 0) {
+        return;
+      }
+
+      const moveIndex = availableMoves[Math.floor(Math.random() * availableMoves.length)];
+      cells[moveIndex] = computerMarker;
+      board[moveIndex].textContent = computerMarker;
+      finishTurn();
+    }
+
+    function scheduleComputerTurn() {
+      if (gameOver || currentPlayer !== computerMarker) {
+        return;
+      }
+
+      window.setTimeout(playComputerTurn, 450);
+    }
+
+    function resetGame() {
+      cells = Array(9).fill('');
+      currentPlayer = 'X';
+      gameOver = false;
+      board.forEach(function (cell) {
+        cell.textContent = '';
+      });
+      if (winnerDisplay) {
+        winnerDisplay.textContent = '';
+      }
+      renderTurn();
+      scheduleComputerTurn();
+    }
+
+    board.forEach(function (cell, index) {
+      cell.addEventListener('click', function () {
+        if (cells[index] || gameOver || currentPlayer !== selectedMarker) {
+          return;
+        }
+
+        cells[index] = currentPlayer;
+        cell.textContent = currentPlayer;
+
+        if (finishTurn()) {
+          return;
+        }
+
+        scheduleComputerTurn();
+      });
+    });
+
+    if (resetButton) {
+      resetButton.addEventListener('click', resetGame);
+    }
+
+    renderTurn();
+    scheduleComputerTurn();
+  }
+
+  const logoutButton = document.querySelector('#logoutButton');
+  if (logoutButton) {
+    logoutButton.addEventListener('click', function () {
+      localStorage.removeItem(storageKeys.currentUser);
+      localStorage.removeItem(storageKeys.selectedMarker);
+      window.location.href = 'index.html';
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
+
+
+
+

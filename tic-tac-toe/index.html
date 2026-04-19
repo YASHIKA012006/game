@@ -1,0 +1,799 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Home</title>
+    <style>
+:root {
+  --bg-primary: #09111f;
+  --bg-secondary: #13233f;
+  --bg-tertiary: #1b3b68;
+  --panel: rgba(10, 18, 33, 0.74);
+  --panel-strong: rgba(10, 18, 33, 0.88);
+  --panel-soft: rgba(255, 255, 255, 0.07);
+  --text: #f8fafc;
+  --muted: #c2d6f3;
+  --accent: #ffb703;
+  --accent-strong: #fb8500;
+  --teal: #7ce0d4;
+  --success: #22c55e;
+  --danger: #f87171;
+  --line: rgba(255, 255, 255, 0.12);
+  --shadow: 0 30px 60px rgba(2, 8, 20, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(124, 224, 212, 0.16), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(251, 133, 0, 0.18), transparent 20%),
+    linear-gradient(140deg, var(--bg-primary), var(--bg-secondary) 52%, var(--bg-tertiary));
+}
+
+body.centered-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+body.landing-page {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.shell {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.landing-shell {
+  position: relative;
+  z-index: 2;
+  padding: 32px 24px 72px;
+}
+
+.background-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.orb-one {
+  top: -100px;
+  left: -80px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(255, 183, 3, 0.35), transparent 70%);
+}
+
+.orb-two {
+  right: -60px;
+  bottom: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(124, 224, 212, 0.24), transparent 68%);
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 90%);
+  pointer-events: none;
+}
+
+.background-glow {
+  position: fixed;
+  inset: auto auto 8% 10%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 207, 64, 0.08), transparent 65%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.landing-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff4ca;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 183, 3, 0.22), rgba(124, 224, 212, 0.16));
+  font-size: 1.2rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(124, 224, 212, 0.08);
+  border: 1px solid rgba(124, 224, 212, 0.18);
+  color: #dffcf7;
+  font-size: 0.92rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7ce0d4;
+  box-shadow: 0 0 16px rgba(124, 224, 212, 0.8);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 34px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 42px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+  gap: 28px;
+  align-items: center;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 38%),
+    linear-gradient(160deg, rgba(255, 183, 3, 0.12), rgba(10, 18, 33, 0.18));
+}
+
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: 24px;
+  width: 220px;
+  height: 220px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(135deg, rgba(255, 183, 3, 0.18), rgba(124, 224, 212, 0.06)),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  transform: rotate(16deg);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fff3c2;
+  background: rgba(255, 183, 3, 0.14);
+  border: 1px solid rgba(255, 183, 3, 0.2);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+}
+
+.landing-hero h1,
+.section-title {
+  margin: 0 0 14px;
+  font-size: clamp(2.3rem, 5vw, 4.8rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.landing-hero p,
+.subtitle,
+.helper-text {
+  max-width: 720px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.03rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.stat-tile {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.stat-tile strong {
+  display: block;
+  font-size: 1.5rem;
+  color: #fff4ca;
+}
+
+.stat-tile span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero-preview {
+  position: relative;
+  z-index: 2;
+}
+
+.preview-panel {
+  padding: 22px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(8, 14, 29, 0.78), rgba(15, 25, 48, 0.86));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.preview-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 183, 3, 0.12);
+  color: #fff0b5;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.preview-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 10px;
+}
+
+.preview-cell {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.preview-cell.x {
+  color: #ffcf40;
+}
+
+.preview-cell.o {
+  color: #7ce0d4;
+}
+
+.preview-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mini-card {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mini-card strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #fff4ca;
+}
+
+.mini-card span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.actions,
+.inline-actions,
+.choice-grid,
+.auth-layout {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.actions,
+.inline-actions {
+  justify-content: flex-start;
+  margin-top: 28px;
+}
+
+.landing-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.mode-strip {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.feature-card,
+.auth-box,
+.player-card,
+.game-panel {
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.feature-card h2,
+.auth-box h2,
+.player-card h2 {
+  margin: 10px 0 8px;
+  font-size: 1.5rem;
+}
+
+.feature-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.feature-card.highlight {
+  background:
+    linear-gradient(135deg, rgba(255, 183, 3, 0.12), rgba(124, 224, 212, 0.08)),
+    var(--panel-soft);
+}
+
+.feature-card.highlight p {
+  max-width: 420px;
+}
+
+.mode-tag {
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff4ca;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.feature-number {
+  display: inline-flex;
+  min-width: 54px;
+  padding: 8px 12px;
+  justify-content: center;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, var(--accent), #ffd166);
+  font-weight: 800;
+}
+
+.page-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.home-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.home-link:hover {
+  color: var(--text);
+}
+
+.button,
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--accent), #ffd166);
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 16px 30px rgba(255, 183, 3, 0.24);
+}
+
+.button:hover,
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.button.secondary,
+button.secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.button.secondary:hover,
+button.secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.auth-layout {
+  justify-content: center;
+  align-items: stretch;
+}
+
+.auth-box,
+.player-card,
+.game-panel {
+  flex: 1 1 300px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #f9fbff;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+input::placeholder {
+  color: rgba(248, 250, 252, 0.64);
+}
+
+input:focus {
+  outline: 2px solid rgba(124, 224, 212, 0.45);
+  border-color: transparent;
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.message.success {
+  color: var(--success);
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+.choice-grid {
+  justify-content: center;
+}
+
+.player-card {
+  min-width: 260px;
+  text-align: center;
+}
+
+.player-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 183, 3, 0.2), rgba(124, 224, 212, 0.14));
+  color: #fff3c2;
+  font-size: 1.7rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.status-box {
+  font-size: 1.08rem;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.grid-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(84px, 110px));
+  gap: 12px;
+  justify-content: center;
+}
+
+.played {
+  aspect-ratio: 1;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.played:hover {
+  transform: translateY(-1px);
+  background:
+    linear-gradient(180deg, rgba(255, 183, 3, 0.16), rgba(255, 255, 255, 0.08));
+}
+
+.winner {
+  min-height: 32px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-top: 20px;
+  color: #fff3c2;
+}
+
+@media (max-width: 900px) {
+  .landing-topbar,
+  .landing-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-strip,
+  .landing-hero,
+  .hero-stats,
+  .preview-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-hero {
+    padding: 42px 28px;
+  }
+
+  .landing-hero::after {
+    width: 160px;
+    height: 160px;
+    right: -28px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.centered-page,
+  .landing-shell {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .landing-hero {
+    padding: 28px 22px 34px;
+  }
+
+  .landing-hero h1,
+  .section-title {
+    font-size: clamp(2rem, 12vw, 3.2rem);
+  }
+
+  .actions,
+  .inline-actions {
+    justify-content: stretch;
+  }
+
+  .button,
+  button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .grid-board {
+    grid-template-columns: repeat(3, minmax(72px, 1fr));
+  }
+}
+
+</style>
+</head>
+<body class="landing-page">
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-grid"></div>
+    <div class="background-glow"></div>
+    <main class="shell landing-shell">
+        <div class="landing-topbar">
+            <div class="brand-mark">
+                <span class="brand-icon">X</span>
+                <span>Arena Mode</span>
+            </div>
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>Solo Matchmaking Online</span>
+            </div>
+        </div>
+        <section class="card landing-hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Arcade Championship</div>
+                <h1>Tic Tac Toe</h1>
+                <p>Step into a neon battle arena, lock your marker, and outplay a fast-reacting AI in a clean head-to-head showdown built for quick competitive rounds.</p>
+                <div class="actions">
+                    <a class="button" href="game.html">Start Game</a>
+                    <a class="button secondary" href="tic.html">Choose Marker</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-tile">
+                        <strong>3x3</strong>
+                        <span>Competitive Grid</span>
+                    </div>
+                    <div class="stat-tile">
+                        <strong>AI</strong>
+                        <span>Auto Opponent</span>
+                    </div>
+                    <div class="stat-tile">
+                        <strong>Fast</strong>
+                        <span>Quick Match Flow</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-preview">
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <div>
+                            <p class="preview-title">Live Arena Preview</p>
+                        </div>
+                        <span class="preview-badge">Ranked Feel</span>
+                    </div>
+                    <div class="preview-grid">
+                        <div class="preview-cell x">X</div>
+                        <div class="preview-cell"></div>
+                        <div class="preview-cell o">O</div>
+                        <div class="preview-cell"></div>
+                        <div class="preview-cell x">X</div>
+                        <div class="preview-cell"></div>
+                        <div class="preview-cell o">O</div>
+                        <div class="preview-cell"></div>
+                        <div class="preview-cell x">X</div>
+                    </div>
+                    <div class="preview-footer">
+                        <div class="mini-card">
+                            <strong>Victory Route</strong>
+                            <span>Register, select your side, and finish with a celebration screen.</span>
+                        </div>
+                        <div class="mini-card">
+                            <strong>Match Pace</strong>
+                            <span>The AI responds instantly after your move for a fluid solo challenge.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-strip">
+            <article class="feature-card highlight">
+                <span class="feature-number">01</span>
+                <h2>Quick Entry</h2>
+                <p>Create your player profile, enter the arena securely, and jump straight into a competitive session without any clutter.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <h2>Choose Your Side</h2>
+                <p>Select X or O to control the opening rhythm and define your strategy before the battle begins.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <h2>Battle the AI</h2>
+                <p>Every move is answered by the computer, giving the match a proper arcade duel feeling from start to finish.</p>
+            </article>
+        </section>
+
+        <section class="mode-strip">
+            <article class="feature-card">
+                <span class="mode-tag">Game Flow</span>
+                <h2>Register to Victory</h2>
+                <p>From player access to marker selection, every screen is tuned for a smooth arcade-style journey.</p>
+            </article>
+            <article class="feature-card">
+                <span class="mode-tag">Visual Style</span>
+                <h2>Neon Interface</h2>
+                <p>Dark layered gradients, glowing accents, and polished cards create a stronger gaming atmosphere.</p>
+            </article>
+            <article class="feature-card">
+                <span class="mode-tag">Finale</span>
+                <h2>Celebration Screen</h2>
+                <p>Winning the match launches a dedicated result page with confetti, fireworks, and return options.</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
+
+
