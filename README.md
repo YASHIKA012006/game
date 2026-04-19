@@ -1,1 +1,1 @@
-# game
+# Tic-Tac-Toe Project\n\n## Tech Stack\n- **Frontend:** HTML, CSS, JavaScript\n- **Backend:** Node.js\n- **Database:** None (simple game)\n- **Version Control:** Git\n- **Deployment:** GitHub Pages\n\n## Description\nThis project is a simple implementation of the Tic-Tac-Toe game, allowing users to play against each other on the web.
